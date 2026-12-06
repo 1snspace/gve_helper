@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+body { font-family: Arial, sans-serif; width: 320px; padding: 10px; }
+label { display: block; margin-top: 8px; font-size: 12px; }
+input { width: 100%; padding: 4px; margin-top: 2px; box-sizing: border-box; }
+button { margin-top: 8px; width: 100%; padding: 6px; }
+#status { margin-top: 8px; font-size: 12px; color: #333; white-space: pre-line; }
+.hint { font-size: 11px; color: #777; }
+</style>
+</head>
+<body>
+<h3>ГВЭ Помощник</h3>
+<div class="hint">Файл, лист и владелец выбираются в панели на странице Меркурия.</div>
+<div id="status"></div>
+<label>Желаемая сумма (кг), если в описи нет весов</label>
+<input type="text" id="total" placeholder="например, 245">
+<button id="fill">Заполнить</button>
+<button id="check">Проверить</button>
+<script src="popup.js"></script>
+</body>
+</html>

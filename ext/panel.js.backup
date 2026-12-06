@@ -1,0 +1,186 @@
+const API = 'http://127.0.0.1:8000';
+
+function createPanel() {
+  let panel = document.getElementById('gve-panel');
+
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'gve-panel';
+    panel.style.cssText = 'position:fixed;top:10px;right:10px;width:320px;background:#fff;border:1px solid #ccc;border-radius:8px;padding:10px;font-family:Arial,sans-serif;font-size:12px;z-index:9999;box-shadow:0 2px 8px rgba(0,0,0,.2)';
+    panel.innerHTML = '<b>ГВЭ Помощник</b><div id="gve-panel-info">Данные не загружены</div>';
+    document.body.appendChild(panel);
+  }
+
+  if (document.getElementById('gve-file')) return;
+
+  const controls = document.createElement('div');
+  controls.innerHTML = `
+    <input type="file" id="gve-file" accept=".xlsx" style="width:100%;margin-top:6px">
+    <select id="gve-group" style="width:100%;margin-top:6px;display:none"></select>
+    <div id="gve-msg" style="color:#555;margin:4px 0"></div>
+    <button id="gve-refresh" style="width:48%">Обновить</button>
+    <button id="gve-test" style="width:48%">Тест 1 строки</button> <button id="gve-clear" style="width:48%">Очистить</button>
+    <hr>`;
+
+  const info = document.getElementById('gve-panel-info');
+  panel.insertBefore(controls, info);
+}
+
+createPanel();
+
+const msg = text => { document.getElementById('gve-msg').textContent = text; };
+
+function findRows() {
+  for (const selector of ['#tbodyAnimalList tr.animal-list-row', '#tbodyAnimalList tr']) {
+    const rows = Array.from(document.querySelectorAll(selector))
+      .filter(row => row.querySelector('input, select, textarea'));
+    if (rows.length) return rows;
+  }
+  return [];
+}
+
+function findField(row, keys) {
+  const fields = Array.from(row.querySelectorAll('input, select, textarea'));
+  for (const key of keys) {
+    const found = fields.find(el =>
+      ((el.name || '') + ' ' + (el.id || '') + ' ' + (el.className || '') + ' ' + (el.placeholder || ''))
+        .toLowerCase().includes(key));
+    if (found) return found;
+  }
+  return null;
+}
+
+function mercuryRows() {
+  return findRows().map(row => {
+    const num = findField(row, ['animalmarkingnumber', 'markingnumber', 'номер см', 'marking']);
+    const weight = findField(row, ['animalweight', 'animal_weight', 'вес', 'weight']);
+    return {
+      ident: num ? num.value.trim() : '',
+      ves: weight ? (parseFloat(weight.value.replace(',', '.')) || 0) : 0
+    };
+  }).filter(row => row.ident || row.ves);
+}
+
+function showInfo(group, animals) {
+  const rows = mercuryRows();
+  const males = animals.filter(a => a.sex === 'м').length;
+  const females = animals.filter(a => a.sex === 'ж').length;
+  const fileSum = animals.reduce((sum, a) => sum + (a.weight || 0), 0);
+  const pageSum = rows.reduce((sum, row) => sum + row.ves, 0);
+  const problems = [];
+
+  if (rows.length !== animals.length)
+    problems.push('строк в Меркурии ' + rows.length + ', в описи ' + animals.length);
+  else if (!animals.every((animal, i) => rows[i].ident === animal.tag))
+    problems.push('номера бирок не совпадают');
+  if (Math.abs(pageSum - fileSum) >= 0.5)
+    problems.push('вес в Меркурии ' + pageSum + ' кг, в описи ' + fileSum + ' кг');
+
+  document.getElementById('gve-panel-info').innerHTML = `
+    <div>Дата описи: ${group.inventory_date || '—'}</div>
+    <div>Владелец: ${group.owner}</div>
+    <div>Лист Excel: ${group.sheet_name}</div>
+    <div>Количество оленей: <b>${animals.length}</b></div>
+    <div>Самцов: ${males} / Самок: ${females}</div>
+    <div>Вес по описи: ${fileSum} кг</div>
+    <div>Заполнено в Меркурии: ${rows.length} шт., ${pageSum} кг</div>
+    <div style="color:${problems.length ? 'crimson' : 'green'}">
+      Соответствие: ${problems.length ? 'нет — ' + problems.join('; ') : 'да'}
+    </div>`;
+}
+
+async function loadGroups() {
+  const response = await fetch(API + '/gve/groups');
+  const data = await response.json();
+  const select = document.getElementById('gve-group');
+  select.innerHTML = '';
+
+  data.groups.forEach(group => {
+    const option = document.createElement('option');
+    option.value = group.id;
+    option.textContent = `${group.sheet_name} — ${group.owner} (${group.animal_count})`;
+    select.appendChild(option);
+  });
+
+  select.style.display = data.groups.length ? 'block' : 'none';
+  return data.groups;
+}
+
+async function selectGroup(groupId) {
+  msg('Загружаю животных…');
+  const response = await fetch(`${API}/gve/animals/${groupId}`);
+  const data = await response.json();
+  chrome.storage.local.set({
+    groupId: groupId,
+    animals: data.animals,
+    group: data.group
+  }, () => {
+    msg('Выбрано: ' + data.group.owner + ', оленей: ' + data.animals.length);
+    showInfo(data.group, data.animals);
+  });
+}
+
+document.getElementById('gve-group').onchange = event => selectGroup(event.target.value);
+
+document.getElementById('gve-file').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  msg('Сервер разбирает файл…');
+
+  const form = new FormData();
+  form.append('file', file);
+
+  try {
+    const response = await fetch(API + '/gve/upload', { method: 'POST', body: form });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || 'Ошибка сервера');
+
+    const groups = await loadGroups();
+    if (groups.length) {
+      await selectGroup(groups[0].id);
+    } else {
+      msg('В файле не найдено животных');
+    }
+  } catch (error) {
+    msg('Ошибка: ' + error.message);
+  }
+};
+
+document.getElementById('gve-test').onclick = () => {
+  chrome.storage.local.get(['animals'], stored => {
+    if (!stored.animals || !stored.animals.length) {
+      msg('Сначала выбери группу');
+      return;
+    }
+    if (typeof fillOneAnimal !== 'function') {
+      msg('Функция fillOneAnimal не найдена: проверь content.js');
+      return;
+    }
+    fillOneAnimal(stored.animals[0]);
+  });
+};
+
+document.getElementById('gve-refresh').onclick = async () => {
+  const stored = await new Promise(resolve =>
+    chrome.storage.local.get(['groupId'], resolve));
+  if (stored.groupId) await selectGroup(stored.groupId);
+  else await loadGroups();
+};
+
+document.getElementById('gve-clear').onclick = () => {
+  chrome.storage.local.remove(['groupId', 'animals', 'group'], () => {
+    document.getElementById('gve-panel-info').textContent = 'Данные не загружены';
+    msg('Выбор сброшен');
+  });
+};
+
+(async () => {
+  try {
+    const groups = await loadGroups();
+    const stored = await new Promise(resolve =>
+      chrome.storage.local.get(['groupId'], resolve));
+    if (stored.groupId) await selectGroup(stored.groupId);
+  } catch (error) {
+    msg('Сервис недоступен: запусти uvicorn');
+  }
+})();

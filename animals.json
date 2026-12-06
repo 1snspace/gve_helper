@@ -1,0 +1,1458 @@
+[
+  {
+    "num": 1,
+    "ident": "643000109004562",
+    "pol": "м",
+    "vozr": "5 лет",
+    "ves": 100
+  },
+  {
+    "num": 2,
+    "ident": "RU1a55963c7",
+    "pol": "м",
+    "vozr": "9 лет",
+    "ves": 121
+  },
+  {
+    "num": 3,
+    "ident": "RU1154aa9c5",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 90
+  },
+  {
+    "num": 4,
+    "ident": "RU1cb839974",
+    "pol": "м",
+    "vozr": "5 лет",
+    "ves": 100
+  },
+  {
+    "num": 5,
+    "ident": "RU1aa96a172",
+    "pol": "м",
+    "vozr": "9 лет",
+    "ves": 125
+  },
+  {
+    "num": 6,
+    "ident": "RU1bbc75925",
+    "pol": "ж",
+    "vozr": "4 года",
+    "ves": 68
+  },
+  {
+    "num": 7,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 35
+  },
+  {
+    "num": 8,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 44
+  },
+  {
+    "num": 9,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 45
+  },
+  {
+    "num": 10,
+    "ident": "RU112699c87",
+    "pol": "ж",
+    "vozr": "6 лет",
+    "ves": 71
+  },
+  {
+    "num": 11,
+    "ident": "RU1c5353245",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 92
+  },
+  {
+    "num": 12,
+    "ident": "RU19535c9a4",
+    "pol": "м",
+    "vozr": "4 года",
+    "ves": 100
+  },
+  {
+    "num": 13,
+    "ident": "RU1a052c518",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 94
+  },
+  {
+    "num": 14,
+    "ident": "643000109004301",
+    "pol": "ж",
+    "vozr": "10 лет",
+    "ves": 79
+  },
+  {
+    "num": 15,
+    "ident": "RU1c87199c2",
+    "pol": "ж",
+    "vozr": "5 лет",
+    "ves": 66
+  },
+  {
+    "num": 16,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 41
+  },
+  {
+    "num": 17,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 41
+  },
+  {
+    "num": 18,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 41
+  },
+  {
+    "num": 19,
+    "ident": "RU135ba7798",
+    "pol": "м",
+    "vozr": "2 года",
+    "ves": 96
+  },
+  {
+    "num": 20,
+    "ident": "RU17b16c749",
+    "pol": "ж",
+    "vozr": "7 лет",
+    "ves": 78
+  },
+  {
+    "num": 21,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 38
+  },
+  {
+    "num": 22,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 40
+  },
+  {
+    "num": 23,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 36
+  },
+  {
+    "num": 24,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 35
+  },
+  {
+    "num": 25,
+    "ident": "643000109004592",
+    "pol": "ж",
+    "vozr": "9 лет",
+    "ves": 76
+  },
+  {
+    "num": 26,
+    "ident": "RU1ca4a4946",
+    "pol": "м",
+    "vozr": "7 лет",
+    "ves": 116
+  },
+  {
+    "num": 27,
+    "ident": "RU1827a99c6",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 100
+  },
+  {
+    "num": 28,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 43
+  },
+  {
+    "num": 30,
+    "ident": "RU14a1210b6",
+    "pol": "м",
+    "vozr": "4 года",
+    "ves": 98
+  },
+  {
+    "num": 31,
+    "ident": "RU139410c21",
+    "pol": "м",
+    "vozr": "6 лет",
+    "ves": 116
+  },
+  {
+    "num": 32,
+    "ident": "RU1c2b2b415",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 102
+  },
+  {
+    "num": 33,
+    "ident": "RU1b3907705",
+    "pol": "ж",
+    "vozr": "5 лет",
+    "ves": 67
+  },
+  {
+    "num": 34,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 42
+  },
+  {
+    "num": 35,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 41
+  },
+  {
+    "num": 36,
+    "ident": "643099009041623",
+    "pol": "м",
+    "vozr": "7 лет",
+    "ves": 113
+  },
+  {
+    "num": 37,
+    "ident": "RU1207a9136",
+    "pol": "м",
+    "vozr": "4 года",
+    "ves": 92
+  },
+  {
+    "num": 38,
+    "ident": "643000109004533",
+    "pol": "м",
+    "vozr": "9 лет",
+    "ves": 123
+  },
+  {
+    "num": 39,
+    "ident": "RU1c0425279",
+    "pol": "м",
+    "vozr": "5 лет",
+    "ves": 111
+  },
+  {
+    "num": 40,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 40
+  },
+  {
+    "num": 41,
+    "ident": "RU170c4c567",
+    "pol": "ж",
+    "vozr": "5 лет",
+    "ves": 74
+  },
+  {
+    "num": 42,
+    "ident": "RU147443a24",
+    "pol": "ж",
+    "vozr": "7 лет",
+    "ves": 80
+  },
+  {
+    "num": 43,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 38
+  },
+  {
+    "num": 44,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 36
+  },
+  {
+    "num": 45,
+    "ident": "RU118b5c373",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 60
+  },
+  {
+    "num": 46,
+    "ident": "643000109004374",
+    "pol": "м",
+    "vozr": "6 лет",
+    "ves": 111
+  },
+  {
+    "num": 47,
+    "ident": "643099009066706",
+    "pol": "м",
+    "vozr": "5 лет",
+    "ves": 107
+  },
+  {
+    "num": 48,
+    "ident": "643099009067335",
+    "pol": "м",
+    "vozr": "6 лет",
+    "ves": 112
+  },
+  {
+    "num": 49,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 35
+  },
+  {
+    "num": 50,
+    "ident": "RU1384a5b57",
+    "pol": "м",
+    "vozr": "5 года",
+    "ves": 103
+  },
+  {
+    "num": 51,
+    "ident": "RU1837c1564",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 94
+  },
+  {
+    "num": 52,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 36
+  },
+  {
+    "num": 53,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 43
+  },
+  {
+    "num": 54,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 36
+  },
+  {
+    "num": 55,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 44
+  },
+  {
+    "num": 56,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 40
+  },
+  {
+    "num": 57,
+    "ident": "RU18b5460a6",
+    "pol": "м",
+    "vozr": "4 года",
+    "ves": 98
+  },
+  {
+    "num": 58,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 38
+  },
+  {
+    "num": 59,
+    "ident": "643099009041706",
+    "pol": "м",
+    "vozr": "8 лет",
+    "ves": 121
+  },
+  {
+    "num": 60,
+    "ident": "09/071563",
+    "pol": "ж",
+    "vozr": "9 лет",
+    "ves": 79
+  },
+  {
+    "num": 61,
+    "ident": "RU160a16517",
+    "pol": "м",
+    "vozr": "5 лет",
+    "ves": 109
+  },
+  {
+    "num": 62,
+    "ident": "RU1ca32a571",
+    "pol": "ж",
+    "vozr": "5 лет",
+    "ves": 70
+  },
+  {
+    "num": 63,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 42
+  },
+  {
+    "num": 64,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 38
+  },
+  {
+    "num": 65,
+    "ident": "RU139849bc2",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 97
+  },
+  {
+    "num": 66,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 42
+  },
+  {
+    "num": 67,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 37
+  },
+  {
+    "num": 68,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 43
+  },
+  {
+    "num": 69,
+    "ident": "643099009067133",
+    "pol": "м",
+    "vozr": "7 лет",
+    "ves": 119
+  },
+  {
+    "num": 70,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 38
+  },
+  {
+    "num": 71,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 36
+  },
+  {
+    "num": 72,
+    "ident": "643000109004329",
+    "pol": "ж",
+    "vozr": "6 лет",
+    "ves": 72
+  },
+  {
+    "num": 73,
+    "ident": "643099009041690",
+    "pol": "м",
+    "vozr": "8 лет",
+    "ves": 118
+  },
+  {
+    "num": 74,
+    "ident": "RU112a72ac4",
+    "pol": "ж",
+    "vozr": "5 лет",
+    "ves": 71
+  },
+  {
+    "num": 75,
+    "ident": "RU18029a118",
+    "pol": "ж",
+    "vozr": "5 лет",
+    "ves": 72
+  },
+  {
+    "num": 76,
+    "ident": "09/070594",
+    "pol": "м",
+    "vozr": "9 лет",
+    "ves": 118
+  },
+  {
+    "num": 77,
+    "ident": "09/070875",
+    "pol": "м",
+    "vozr": "9 лет",
+    "ves": 124
+  },
+  {
+    "num": 78,
+    "ident": "09/071450",
+    "pol": "м",
+    "vozr": "8 лет",
+    "ves": 115
+  },
+  {
+    "num": 79,
+    "ident": "RU167bc97c9",
+    "pol": "ж",
+    "vozr": "7 лет",
+    "ves": 73
+  },
+  {
+    "num": 80,
+    "ident": "RU188c2a993",
+    "pol": "м",
+    "vozr": "6 лет",
+    "ves": 116
+  },
+  {
+    "num": 81,
+    "ident": "643099009066533",
+    "pol": "ж",
+    "vozr": "8 лет",
+    "ves": 80
+  },
+  {
+    "num": 82,
+    "ident": "RU1gwelvlz1",
+    "pol": "м",
+    "vozr": "4 года",
+    "ves": 100
+  },
+  {
+    "num": 83,
+    "ident": "643000109004551",
+    "pol": "ж",
+    "vozr": "6 лет",
+    "ves": 75
+  },
+  {
+    "num": 84,
+    "ident": "643099009066542",
+    "pol": "м",
+    "vozr": "9 лет",
+    "ves": 120
+  },
+  {
+    "num": 85,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 39
+  },
+  {
+    "num": 86,
+    "ident": "RU1a5c80971",
+    "pol": "ж",
+    "vozr": "6 лет",
+    "ves": 71
+  },
+  {
+    "num": 87,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 35
+  },
+  {
+    "num": 88,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 45
+  },
+  {
+    "num": 89,
+    "ident": "09/071225",
+    "pol": "ж",
+    "vozr": "8 лет",
+    "ves": 79
+  },
+  {
+    "num": 90,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 36
+  },
+  {
+    "num": 91,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 38
+  },
+  {
+    "num": 92,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 44
+  },
+  {
+    "num": 93,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 43
+  },
+  {
+    "num": 94,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 43
+  },
+  {
+    "num": 95,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 37
+  },
+  {
+    "num": 96,
+    "ident": "09/070174",
+    "pol": "м",
+    "vozr": "8 лет",
+    "ves": 117
+  },
+  {
+    "num": 97,
+    "ident": "RU14cb44214",
+    "pol": "м",
+    "vozr": "4 года",
+    "ves": 105
+  },
+  {
+    "num": 98,
+    "ident": "09/071507",
+    "pol": "м",
+    "vozr": "9 лет",
+    "ves": 121
+  },
+  {
+    "num": 99,
+    "ident": "09/071693",
+    "pol": "м",
+    "vozr": "7 лет",
+    "ves": 116
+  },
+  {
+    "num": 100,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 38
+  },
+  {
+    "num": 101,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 38
+  },
+  {
+    "num": 102,
+    "ident": "RU1bc387892",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 103
+  },
+  {
+    "num": 103,
+    "ident": "643099009067245",
+    "pol": "ж",
+    "vozr": "6 лет",
+    "ves": 77
+  },
+  {
+    "num": 104,
+    "ident": "643000109004567",
+    "pol": "ж ",
+    "vozr": "5 лет",
+    "ves": 66
+  },
+  {
+    "num": 105,
+    "ident": "09/071450",
+    "pol": "ж",
+    "vozr": "8 лет",
+    "ves": 75
+  },
+  {
+    "num": 106,
+    "ident": "RU189a15524",
+    "pol": "ж",
+    "vozr": "6 лет",
+    "ves": 71
+  },
+  {
+    "num": 107,
+    "ident": "RU110173c36",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 95
+  },
+  {
+    "num": 108,
+    "ident": "RU137474b53",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 96
+  },
+  {
+    "num": 109,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 42
+  },
+  {
+    "num": 110,
+    "ident": "RU16a632123",
+    "pol": "ж",
+    "vozr": "4 года",
+    "ves": 66
+  },
+  {
+    "num": 111,
+    "ident": "RU18955a2c4",
+    "pol": "ж",
+    "vozr": "4 года",
+    "ves": 64
+  },
+  {
+    "num": 112,
+    "ident": "RU1ba687285",
+    "pol": "ж",
+    "vozr": "7 лет",
+    "ves": 77
+  },
+  {
+    "num": 113,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 38
+  },
+  {
+    "num": 114,
+    "ident": "RU2zmwaitu5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 41
+  },
+  {
+    "num": 115,
+    "ident": "643000109004461",
+    "pol": "ж",
+    "vozr": "6 лет",
+    "ves": 76
+  },
+  {
+    "num": 117,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 40
+  },
+  {
+    "num": 118,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 36
+  },
+  {
+    "num": 119,
+    "ident": "RU2zmwaitu5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 45
+  },
+  {
+    "num": 120,
+    "ident": "RU191aba0c9",
+    "pol": "ж",
+    "vozr": "5 лет",
+    "ves": 70
+  },
+  {
+    "num": 121,
+    "ident": "RU1539c62b0",
+    "pol": "ж",
+    "vozr": "9 лет",
+    "ves": 80
+  },
+  {
+    "num": 122,
+    "ident": "RU18c4735a7",
+    "pol": "м",
+    "vozr": "7 лет",
+    "ves": 115
+  },
+  {
+    "num": 123,
+    "ident": "RU18659b915",
+    "pol": "ж",
+    "vozr": "6 лет",
+    "ves": 76
+  },
+  {
+    "num": 125,
+    "ident": "RU18225c918",
+    "pol": "ж",
+    "vozr": "8 лет",
+    "ves": 76
+  },
+  {
+    "num": 1,
+    "ident": "RU1gnmki091",
+    "pol": "м",
+    "vozr": "2 года",
+    "ves": 95
+  },
+  {
+    "num": 2,
+    "ident": "RU1sbf8qw06",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 97
+  },
+  {
+    "num": 4,
+    "ident": "RU1fu5c4f99",
+    "pol": "м",
+    "vozr": "1 год",
+    "ves": 95
+  },
+  {
+    "num": 5,
+    "ident": "RU10986ca63",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 65
+  },
+  {
+    "num": 6,
+    "ident": "RU17m4tyfo0",
+    "pol": "м",
+    "vozr": "5 лет",
+    "ves": 102
+  },
+  {
+    "num": 7,
+    "ident": "RU1ksrar1v7",
+    "pol": "м",
+    "vozr": "2 года",
+    "ves": 97
+  },
+  {
+    "num": 8,
+    "ident": "RU17pd947y5",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 97
+  },
+  {
+    "num": 9,
+    "ident": "RU1663c16b5",
+    "pol": "м",
+    "vozr": "5 лет",
+    "ves": 105
+  },
+  {
+    "num": 13,
+    "ident": "RU14e8o8tx9",
+    "pol": "м",
+    "vozr": "1 год",
+    "ves": 97
+  },
+  {
+    "num": 14,
+    "ident": "RU1abmtv4j8",
+    "pol": "м",
+    "vozr": "1 год",
+    "ves": 92
+  },
+  {
+    "num": 15,
+    "ident": "RU1132811b9",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 101
+  },
+  {
+    "num": 16,
+    "ident": "09/042081",
+    "pol": "ж",
+    "vozr": "9 лет",
+    "ves": 75
+  },
+  {
+    "num": 17,
+    "ident": "RU1575a7155",
+    "pol": "ж",
+    "vozr": "4 года",
+    "ves": 66
+  },
+  {
+    "num": 18,
+    "ident": "RU1wdg8pe79",
+    "pol": "м",
+    "vozr": "1 год",
+    "ves": 90
+  },
+  {
+    "num": 19,
+    "ident": "RU1q7hhd3z6",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 98
+  },
+  {
+    "num": 21,
+    "ident": "RU14c35a5b5",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 65
+  },
+  {
+    "num": 22,
+    "ident": "RU117cc96a3",
+    "pol": "м",
+    "vozr": "4 года",
+    "ves": 94
+  },
+  {
+    "num": 23,
+    "ident": "RU1l4l1y1v4",
+    "pol": "м",
+    "vozr": "4 года",
+    "ves": 95
+  },
+  {
+    "num": 24,
+    "ident": "RU1a76aca59",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 66
+  },
+  {
+    "num": 25,
+    "ident": "RU1ecw16jj0",
+    "pol": "м",
+    "vozr": "1 год",
+    "ves": 91
+  },
+  {
+    "num": 27,
+    "ident": "RU1a43b3120",
+    "pol": "м",
+    "vozr": "4 года",
+    "ves": 94
+  },
+  {
+    "num": 28,
+    "ident": "09/040899",
+    "pol": "ж",
+    "vozr": "10 лет",
+    "ves": 75
+  },
+  {
+    "num": 29,
+    "ident": "RU1b6b02826",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 66
+  },
+  {
+    "num": 30,
+    "ident": "RU1zq6j8859",
+    "pol": "м ",
+    "vozr": "3 года",
+    "ves": 90
+  },
+  {
+    "num": 31,
+    "ident": "RU1200v3u35",
+    "pol": "м",
+    "vozr": "1 год",
+    "ves": 98
+  },
+  {
+    "num": 33,
+    "ident": "RU1c7s78fl6",
+    "pol": "м",
+    "vozr": "4 года",
+    "ves": 95
+  },
+  {
+    "num": 34,
+    "ident": "RU18406c398",
+    "pol": "ж",
+    "vozr": "4 года",
+    "ves": 68
+  },
+  {
+    "num": 35,
+    "ident": "RU1ufplkqh1",
+    "pol": "м",
+    "vozr": "1 год",
+    "ves": 98
+  },
+  {
+    "num": 38,
+    "ident": "RU1ksrar1v7",
+    "pol": "м",
+    "vozr": "2 года",
+    "ves": 92
+  },
+  {
+    "num": 39,
+    "ident": "RU1oiarogr6",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 98
+  },
+  {
+    "num": 40,
+    "ident": "RU1ltjck8t9",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 100
+  },
+  {
+    "num": 43,
+    "ident": "RU176c4ccb7",
+    "pol": "ж",
+    "vozr": "4 года",
+    "ves": 67
+  },
+  {
+    "num": 44,
+    "ident": "RU172452c70",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 60
+  },
+  {
+    "num": 46,
+    "ident": "RU1vvczczx0",
+    "pol": "м",
+    "vozr": "4 года",
+    "ves": 101
+  },
+  {
+    "num": 47,
+    "ident": "RU1739zp3q6",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 90
+  },
+  {
+    "num": 48,
+    "ident": "09/062051",
+    "pol": "ж",
+    "vozr": "9 лет",
+    "ves": 77
+  },
+  {
+    "num": 51,
+    "ident": "RU1a4b777c4",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 66
+  },
+  {
+    "num": 52,
+    "ident": "09/054195",
+    "pol": "м",
+    "vozr": "7 лет",
+    "ves": 114
+  },
+  {
+    "num": 53,
+    "ident": "RU1849c0579",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 104
+  },
+  {
+    "num": 54,
+    "ident": "09/052988",
+    "pol": "ж",
+    "vozr": "6 лет",
+    "ves": 73
+  },
+  {
+    "num": 57,
+    "ident": "RU1ab85cb89",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 104
+  },
+  {
+    "num": 60,
+    "ident": "09/045396",
+    "pol": "м",
+    "vozr": "9 лет",
+    "ves": 125
+  },
+  {
+    "num": 62,
+    "ident": "RU105a23693",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 63
+  },
+  {
+    "num": 63,
+    "ident": "RU1331cc542",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 98
+  },
+  {
+    "num": 64,
+    "ident": "RU10c195015",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 60
+  },
+  {
+    "num": 65,
+    "ident": "RU16c450c44",
+    "pol": "м",
+    "vozr": "5 лет",
+    "ves": 101
+  },
+  {
+    "num": 66,
+    "ident": "09/035426",
+    "pol": "м",
+    "vozr": "8 лет",
+    "ves": 119
+  },
+  {
+    "num": 67,
+    "ident": "643000109011384",
+    "pol": "ж",
+    "vozr": "8 лет",
+    "ves": 79
+  },
+  {
+    "num": 68,
+    "ident": "RU1zaufi921",
+    "pol": "ж",
+    "vozr": "2 года",
+    "ves": 63
+  },
+  {
+    "num": 69,
+    "ident": "09/042764",
+    "pol": "ж",
+    "vozr": "9 лет",
+    "ves": 80
+  },
+  {
+    "num": 70,
+    "ident": "RU1fadkpjc8",
+    "pol": "ж",
+    "vozr": "1 год",
+    "ves": 60
+  },
+  {
+    "num": 71,
+    "ident": "09/041181",
+    "pol": "ж",
+    "vozr": "8 лет",
+    "ves": 80
+  },
+  {
+    "num": 72,
+    "ident": "RU17aa8c410",
+    "pol": "ж",
+    "vozr": "5 лет",
+    "ves": 66
+  },
+  {
+    "num": 73,
+    "ident": "RU14hcz2at9",
+    "pol": "ж",
+    "vozr": "2 года",
+    "ves": 62
+  },
+  {
+    "num": 74,
+    "ident": "RU1b722a775",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 67
+  },
+  {
+    "num": 75,
+    "ident": "RU137c83a84",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 95
+  },
+  {
+    "num": 76,
+    "ident": "09/054409",
+    "pol": "ж",
+    "vozr": "10 лет",
+    "ves": 76
+  },
+  {
+    "num": 77,
+    "ident": "09/041982",
+    "pol": "ж",
+    "vozr": "9 лет",
+    "ves": 79
+  },
+  {
+    "num": 78,
+    "ident": "RU1a1459u74",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 63
+  },
+  {
+    "num": 81,
+    "ident": "RU13maq4514",
+    "pol": "ж",
+    "vozr": "4 года",
+    "ves": 70
+  },
+  {
+    "num": 82,
+    "ident": "RU1j5bkkh03",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 61
+  },
+  {
+    "num": 83,
+    "ident": "RU1f6n141s5",
+    "pol": "ж",
+    "vozr": "1 год",
+    "ves": 61
+  },
+  {
+    "num": 84,
+    "ident": "09/045230",
+    "pol": "м",
+    "vozr": "9 лет",
+    "ves": 117
+  },
+  {
+    "num": 85,
+    "ident": "09/063101",
+    "pol": "ж",
+    "vozr": "9 лет",
+    "ves": 79
+  },
+  {
+    "num": 86,
+    "ident": "09/035540",
+    "pol": "м",
+    "vozr": "8 лет",
+    "ves": 116
+  },
+  {
+    "num": 87,
+    "ident": "RU1022c38b8",
+    "pol": "ж",
+    "vozr": "4 года",
+    "ves": 65
+  },
+  {
+    "num": 88,
+    "ident": "RU1a19017b1",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 101
+  },
+  {
+    "num": 89,
+    "ident": "RU1a22c1523",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 66
+  },
+  {
+    "num": 90,
+    "ident": "RU10aac6354",
+    "pol": "ж",
+    "vozr": "3 года",
+    "ves": 64
+  },
+  {
+    "num": 92,
+    "ident": "09/032516",
+    "pol": "ж",
+    "vozr": "7 лет",
+    "ves": 78
+  },
+  {
+    "num": 93,
+    "ident": "RU148541ba8",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 96
+  },
+  {
+    "num": 94,
+    "ident": "RU1584860c9",
+    "pol": "м",
+    "vozr": "3 года",
+    "ves": 102
+  },
+  {
+    "num": 95,
+    "ident": "RU1nyryoxa8",
+    "pol": "ж",
+    "vozr": "2 года",
+    "ves": 65
+  },
+  {
+    "num": 96,
+    "ident": "RU19v56s1x3",
+    "pol": "ж",
+    "vozr": "4 года",
+    "ves": 66
+  },
+  {
+    "num": 97,
+    "ident": "RU1a9vpzlq7",
+    "pol": "ж",
+    "vozr": "4 года",
+    "ves": 65
+  },
+  {
+    "num": 98,
+    "ident": "RU1as81p9g7",
+    "pol": "ж",
+    "vozr": "4 года",
+    "ves": 69
+  },
+  {
+    "num": 99,
+    "ident": "RU16c4a4b01",
+    "pol": "ж",
+    "vozr": "4 года",
+    "ves": 62
+  },
+  {
+    "num": 100,
+    "ident": "RU18wwfwym6",
+    "pol": "ж",
+    "vozr": "2 года",
+    "ves": 61
+  },
+  {
+    "num": 1,
+    "ident": "RU125c08738",
+    "pol": "ж",
+    "vozr": "9 лет",
+    "ves": 80
+  },
+  {
+    "num": 2,
+    "ident": "RU1441635c6",
+    "pol": "ж",
+    "vozr": "6 лет",
+    "ves": 71
+  },
+  {
+    "num": 3,
+    "ident": "RU16a115350",
+    "pol": "ж",
+    "vozr": "6 лет",
+    "ves": 77
+  },
+  {
+    "num": 4,
+    "ident": "643099009040853",
+    "pol": "ж",
+    "vozr": "7 лет",
+    "ves": 73
+  },
+  {
+    "num": 5,
+    "ident": "RU15a2c3074",
+    "pol": "ж",
+    "vozr": "7 лет",
+    "ves": 77
+  },
+  {
+    "num": 6,
+    "ident": "RU2hgivgq5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 45
+  },
+  {
+    "num": 7,
+    "ident": "RU2hgivgq5",
+    "pol": "ж",
+    "vozr": "7 мес",
+    "ves": 35
+  },
+  {
+    "num": 8,
+    "ident": "RU2hgivgq5",
+    "pol": "м",
+    "vozr": "7 мес",
+    "ves": 37
+  }
+]
