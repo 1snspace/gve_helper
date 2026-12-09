@@ -20,12 +20,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=['*'],
-    allow_methods=['*'],
-    allow_headers=['*'],
-)
 
 UPLOAD_DIR = Path(__file__).with_name('uploads')
 UPLOAD_DIR.mkdir(exist_ok=True)
@@ -162,50 +156,16 @@ def weight_range(sex, age_months):
     if age_months <= 7:
         return 35, 45
 
-    years = age_months / 12
-
     if sex == 'м':
-        points = [
-            (7, 35, 45),
-            (12, 60, 75),
-            (24, 75, 90),
-            (36, 90, 105),
-            (48, 95, 125),
-        ]
-    else:
-        points = [
-            (7, 35, 45),
-            (12, 45, 55),
-            (24, 60, 70),
-            (36, 60, 80),
-        ]
+        return 90, 125
 
-    if years <= points[0][0] / 12:
-        return points[0][1], points[0][2]
-
-    for index in range(len(points) - 1):
-        age1, low1, high1 = points[index]
-        age2, low2, high2 = points[index + 1]
-
-        if age_months <= age2:
-            share = (age_months - age1) / (age2 - age1)
-            low = low1 + (low2 - low1) * share
-            high = high1 + (high2 - high1) * share
-            return low, high
-
-    return points[-1][1], points[-1][2]
-
-
-def random_weight(sex, age_months):
-    low, high = weight_range(sex, age_months)
-    low = max(1, round(low))
-    high = max(low, round(high))
-    return random.randint(low, high)
+    return 60, 80
 
 
 @app.post('/gve/calculate-weights')
 def calculate_weights(payload: WeightRequest):
     con = db.connect()
+
     group = con.execute(
         'SELECT * FROM animal_groups WHERE id = ?',
         (payload.group_id,)
@@ -228,126 +188,112 @@ def calculate_weights(payload: WeightRequest):
         con.close()
         raise HTTPException(400, 'Вес по акту должен быть больше нуля')
 
-    weights = []
+    total = int(round(payload.total_weight))
+
+    base_weights = {
+        'calf': 40,
+        'female': 70,
+        'male': 105
+    }
+
+    animals_data = []
 
     for animal in animals:
         age_months = parse_age_months(animal['age'])
         sex = (animal['sex'] or '').strip().lower()
 
+        low, high = weight_range(sex, age_months)
+
         if age_months <= 7:
-            low, high = 35, 45
+            category = 'calf'
         elif sex == 'м':
-            if age_months <= 12:
-                low, high = 55, 70
-            elif age_months <= 24:
-                low, high = 70, 85
-            elif age_months <= 36:
-                low, high = 80, 95
-            elif age_months <= 48:
-                low, high = 90, 105
-            elif age_months <= 60:
-                low, high = 100, 110
-            else:
-                low, high = 100, 115
+            category = 'male'
         else:
-            if age_months <= 12:
-                low, high = 45, 55
-            elif age_months <= 24:
-                low, high = 55, 65
-            elif age_months <= 36:
-                low, high = 60, 72
-            elif age_months <= 48:
-                low, high = 65, 78
-            else:
-                low, high = 60, 80
+            category = 'female'
 
-        weight = random.randint(low, high)
-        weights.append(weight)
+        base = base_weights[category]
 
+        desired = total * base / len(animals) / (
+            sum(base_weights.values()) / len(animals)
+        )
+
+        variation = random.uniform(-0.08, 0.08)
+        weight = desired * (1 + variation)
+
+        animals_data.append({
+            'id': animal['id'],
+            'category': category,
+            'low': int(low),
+            'high': int(high),
+            'base': base,
+            'weight': weight
+        })
+
+    current_total = sum(item['weight'] for item in animals_data)
+
+    if current_total <= 0:
+        con.close()
+        raise HTTPException(400, 'Не удалось рассчитать веса животных')
+
+    coefficient = total / current_total
+
+    for item in animals_data:
+        item['weight'] = item['weight'] * coefficient
+
+    weights = {}
+
+    for item in animals_data:
+        weights[item['id']] = int(round(item['weight']))
+
+    difference = total - sum(weights.values())
+
+    sorted_items = sorted(
+        animals_data,
+        key=lambda item: item['base'],
+        reverse=True
+    )
+
+    step = 1 if difference > 0 else -1
+
+    index = 0
+
+    while difference != 0 and sorted_items:
+        item = sorted_items[index % len(sorted_items)]
+        animal_id = item['id']
+
+        new_weight = weights[animal_id] + step
+
+        if new_weight >= 1:
+            weights[animal_id] = new_weight
+            difference -= step
+
+        index += 1
+
+    for animal_id, weight in weights.items():
         con.execute(
             'UPDATE animals SET weight = ? WHERE id = ?',
-            (weight, animal['id'])
+            (weight, animal_id)
         )
 
     con.commit()
     con.close()
 
-    total = sum(weights)
-    deviation = round((total - payload.total_weight) / payload.total_weight * 100, 2) if payload.total_weight else 0
+    calculated_total = sum(weights.values())
+
+    deviation = round(
+        (calculated_total - payload.total_weight) / payload.total_weight * 100,
+        2
+    ) if payload.total_weight else 0
 
     return {
         'group_id': payload.group_id,
         'animal_count': len(animals),
         'total_weight_by_act': payload.total_weight,
-        'calculated_total_weight': total,
+        'calculated_total_weight': calculated_total,
         'deviation_percent': deviation,
         'warning': abs(deviation) > 10,
-        'weights': weights
+        'weights': [
+            weights[item['id']]
+            for item in animals_data
+        ]
     }
-
-
-class WeightRequest(BaseModel):
-    group_id: int
-    total_weight: float
-
-
-def parse_age_months(age):
-    if not age:
-        return 0
-
-    text = str(age).lower().replace(',', '.')
-    years = re.search(r'(\d+(?:\.\d+)?)\s*(?:год|года|лет|г\.)', text)
-    months = re.search(r'(\d+(?:\.\d+)?)\s*(?:мес|месяц|месяцев|м\.)', text)
-
-    total = 0
-    if years:
-        total += float(years.group(1)) * 12
-    if months:
-        total += float(months.group(1))
-
-    return total
-
-
-def weight_range(sex, age_months):
-    if age_months <= 7:
-        return 35, 45
-
-    years = age_months / 12
-
-    if sex == 'м':
-        points = [
-            (7, 35, 45),
-            (12, 60, 75),
-            (24, 75, 90),
-            (36, 90, 105),
-            (48, 95, 125),
-        ]
-    else:
-        points = [
-            (7, 35, 45),
-            (12, 45, 55),
-            (24, 60, 70),
-            (36, 60, 80),
-        ]
-
-    if years <= points[0][0] / 12:
-        return points[0][1], points[0][2]
-
-    for index in range(len(points) - 1):
-        age1, low1, high1 = points[index]
-        age2, low2, high2 = points[index + 1]
-
-        if age_months <= age2:
-            share = (age_months - age1) / (age2 - age1)
-            low = low1 + (low2 - low1) * share
-            high = high1 + (high2 - high1) * share
-            return low, high
-
-    return points[-1][1], points[-1][2]
-
-
-def random_weight(sex, age_months):
-    low, high = weight_range(sex, age_months)
-    low = max(1, round(low))
-    high = max(low, round(high))
-    return random.randint(low, high)
