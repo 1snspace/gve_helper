@@ -12,3 +12,4 @@ uploads/
 *.jpeg
 *.png
 .DS_Store
+.idea/

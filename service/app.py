@@ -11,6 +11,15 @@ from gve_parser import parse_inventory
 
 app = FastAPI(title='Помощник-ГВЭ')
 
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=['*'],
@@ -215,11 +224,50 @@ def calculate_weights(payload: WeightRequest):
         con.close()
         raise HTTPException(400, 'В группе нет животных')
 
+    if payload.total_weight <= 0:
+        con.close()
+        raise HTTPException(400, 'Вес по акту должен быть больше нуля')
+
     weights = []
+
     for animal in animals:
-        weight = random_weight(animal['sex'], parse_age_months(animal['age']))
+        age_months = parse_age_months(animal['age'])
+        sex = (animal['sex'] or '').strip().lower()
+
+        if age_months <= 7:
+            low, high = 35, 45
+        elif sex == 'м':
+            if age_months <= 12:
+                low, high = 55, 70
+            elif age_months <= 24:
+                low, high = 70, 85
+            elif age_months <= 36:
+                low, high = 80, 95
+            elif age_months <= 48:
+                low, high = 90, 105
+            elif age_months <= 60:
+                low, high = 100, 110
+            else:
+                low, high = 100, 115
+        else:
+            if age_months <= 12:
+                low, high = 45, 55
+            elif age_months <= 24:
+                low, high = 55, 65
+            elif age_months <= 36:
+                low, high = 60, 72
+            elif age_months <= 48:
+                low, high = 65, 78
+            else:
+                low, high = 60, 80
+
+        weight = random.randint(low, high)
         weights.append(weight)
-        con.execute('UPDATE animals SET weight = ? WHERE id = ?', (weight, animal['id']))
+
+        con.execute(
+            'UPDATE animals SET weight = ? WHERE id = ?',
+            (weight, animal['id'])
+        )
 
     con.commit()
     con.close()
