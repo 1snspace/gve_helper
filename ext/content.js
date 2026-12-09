@@ -64,12 +64,12 @@ function mercuryRows() {
 
 function showInfo(animals, cfg) {
   const rows = mercuryRows();
-  const males = animals.filter(a => a.pol === 'м').length;
-  const females = animals.filter(a => a.pol === 'ж').length;
-  const fileSum = animals.reduce((s, a) => s + (parseFloat(a.ves) || 0), 0);
+  const males = animals.filter(a => (a.pol !== undefined ? a.pol : a.sex) === 'м').length;
+  const females = animals.filter(a => (a.pol !== undefined ? a.pol : a.sex) === 'ж').length;
+  const fileSum = animals.reduce((s, a) => s + (parseFloat(a.ves !== undefined ? a.ves : a.weight) || 0), 0);
   const pageSum = rows.reduce((s, r) => s + r.ves, 0);
   const target = parseFloat(cfg.total) || 0;
-  const hasWeights = animals.length > 0 && animals.every(a => parseFloat(a.ves) > 0);
+  const hasWeights = animals.length > 0 && animals.every(a => parseFloat(a.ves !== undefined ? a.ves : a.weight) > 0);
   const planned = hasWeights ? fileSum : target;
   const problems = [];
 
@@ -189,6 +189,9 @@ async function fillAnimals(animals, cfg) {
       }
     }
 
+    const fillSum = animals.reduce((sum, a) => sum + (parseFloat(a.ves !== undefined ? a.ves : a.weight) || 0), 0);
+    setStatus('Подготовка: ' + animals.length + ' строк, сумма к заполнению: ' + fillSum + ' кг');
+
     let filled = 0;
     for (let i = 0; i < animals.length; i++) {
       const a = animals[i];
@@ -204,10 +207,10 @@ async function fillAnimals(animals, cfg) {
         return;
       }
 
-      setValue(f.num, a.ident);
-      if (f.sex) setValue(f.sex, a.pol === 'м' ? '1' : '2');
-      if (f.age) setValue(f.age, a.vozr);
-      setValue(f.weight, a.ves);
+      setValue(f.num, a.ident !== undefined ? a.ident : a.tag);
+      if (f.sex) setValue(f.sex, (a.pol !== undefined ? a.pol : a.sex) === 'м' ? '1' : '2');
+      if (f.age) setValue(f.age, a.vozr !== undefined ? a.vozr : a.age);
+      setValue(f.weight, a.ves !== undefined ? a.ves : a.weight);
 
       filled++;
       if (filled % 10 === 0 || filled === animals.length)
@@ -233,7 +236,10 @@ function checkAnimals(animals, cfg) {
     const ident = f.num ? f.num.value.trim() : '';
     const ves = f.weight ? (parseFloat(f.weight.value.replace(',', '.')) || 0) : 0;
 
-    if (ident !== a.ident || Math.abs(ves - (parseFloat(a.ves) || 0)) >= 0.01) {
+    const expectedTag = a.ident !== undefined ? a.ident : a.tag;
+    const expectedWeight = parseFloat(a.ves !== undefined ? a.ves : a.weight) || 0;
+
+    if (ident !== expectedTag || Math.abs(ves - expectedWeight) >= 0.01) {
       row.style.backgroundColor = '#ffcccc';
       errors++;
     } else {

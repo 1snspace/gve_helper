@@ -1,6 +1,10 @@
 {
   "manifest_version": 3,
   "name": "ГВЭ Помощник",
+"options_ui": {
+  "page": "options.html",
+  "open_in_tab": true
+},
   "version": "0.7",
   "description": "Автозаполнение описи живых животных в Меркурии через локальный сервис",
   "permissions": ["activeTab", "scripting", "tabs", "storage"],
